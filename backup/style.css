@@ -100,3 +100,7 @@ body.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
 .doc p{color:var(--text);font-size:1.05rem}
 .doc a{text-decoration:underline}
 .doc .note{margin-top:46px;color:var(--mute);font-size:.9rem}
+
+/* keep logo proportions */
+.brand img{height:34px;width:auto;object-fit:contain}
+footer .brand img{height:30px}
