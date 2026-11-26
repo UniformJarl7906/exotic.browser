@@ -22,17 +22,18 @@
   <p class="note">Last updated: 26 November 2026</p>
 
   <h2>1. What exotic collects</h2>
-  <p>exotic has no analytics of its own, no advertising or marketing tracking, no accounts, no forms and no collection of user data on this website. We do not sell or share personal data.</p>
+  <p>exotic has no analytics of its own, no advertising or marketing tracking, no accounts, no forms and no collection of user data on this website. The only item stored in your browser is your choice on the cookie notice (section 2). We do not sell or share personal data.</p>
   <p>This is different from the <em>technical processing</em> done by external providers that deliver the site (hosting, fonts). That processing happens at those providers and under their policies. See sections 4–7.</p>
 
   <h2>2. Cookies and local storage</h2>
   <table>
     <tr><th>Method</th><th>Used by exotic?</th><th>Purpose</th><th>Necessary / optional</th></tr>
     <tr><td>Cookies</td><td>No</td><td>—</td><td>—</td></tr>
-    <tr><td>Local storage / session storage</td><td>No</td><td>—</td><td>—</td></tr>
+    <tr><td>Local storage</td><td>Yes, one entry (<code>exotic-notice</code>)</td><td>Remembers that you dismissed the cookie notice, so it is not shown again. Nothing else is stored.</td><td>Necessary for the notice to work</td></tr>
+    <tr><td>Session storage</td><td>No</td><td>—</td><td>—</td></tr>
     <tr><td>IndexedDB, fingerprinting, tracking pixels</td><td>No</td><td>—</td><td>—</td></tr>
   </table>
-  <p>Because we set no cookies and store nothing in your browser, there is no cookie banner. External services you reach through this site may handle data under their own policies (sections 4–7). If we ever add optional features such as analytics, they will be off by default, you will be asked for consent, and this policy will be updated first.</p>
+  <p>We set no cookies. The first time you visit, a notice at the bottom of the page tells you this; clicking Accept saves that one local-storage entry so the notice does not return. You can remove it at any time by clearing this site’s data in your browser, and the notice will appear again. External services you reach through this site may handle data under their own policies (sections 4–7). If we ever add optional features such as analytics, they will be off by default, you will be asked for consent, and this policy will be updated first.</p>
 
   <h2>3. Aether (built-in AI)</h2>
   <p><strong>Status.</strong> Aether is planned and not yet available, so no Aether data is processed today. It will be optional and can be disabled in settings.</p>
@@ -60,7 +61,8 @@
 
   <h2>8. Retention</h2>
   <ul>
-    <li><strong>Website visits:</strong> we store nothing. Logs at GitHub and Google follow their own retention rules.</li>
+    <li><strong>Website visits:</strong> we store nothing on our side. Logs at GitHub and Google follow their own retention rules.</li>
+    <li><strong>Notice choice:</strong> the local-storage entry stays in your browser until you clear site data. It never leaves your device.</li>
     <li><strong>Emails:</strong> kept only as long as needed to handle your request, then deleted. We may keep them longer where the law requires.</li>
     <li><strong>Aether chat history:</strong> to be specified before release (section 3).</li>
   </ul>
@@ -77,5 +79,6 @@
   <h2>12. Changes</h2>
   <p>We will update this policy and its date whenever it actually changes, for example when Aether is released.</p>
 </main>
+<script src="consent.js"></script>
 </body>
 </html>
