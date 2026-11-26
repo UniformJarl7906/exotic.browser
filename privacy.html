@@ -15,70 +15,11 @@
   <nav><a href="index.html">← Back</a></nav>
 </header>
 <main class="doc">
-  <!-- TODO (owner): replace "the exotic project" in section 11 with the legal name of the responsible person or organisation. -->
   <p class="eyebrow">Privacy</p>
-  <h1>Privacy Policy</h1>
-  <p class="lead">Short version: exotic has no analytics, no ad tracking and does not collect user data. The only things that touch your data are the technical services that deliver this website, listed below.</p>
-  <p class="note">Last updated: 26 November 2026</p>
-
-  <h2>1. What exotic collects</h2>
-  <p>exotic has no analytics of its own, no advertising or marketing tracking, no accounts, no forms and no collection of user data on this website. The only item stored in your browser is your choice on the cookie notice (section 2). We do not sell or share personal data.</p>
-  <p>This is different from the <em>technical processing</em> done by external providers that deliver the site (hosting, fonts). That processing happens at those providers and under their policies. See sections 4–7.</p>
-
-  <h2>2. Cookies and local storage</h2>
-  <table>
-    <tr><th>Method</th><th>Used by exotic?</th><th>Purpose</th><th>Necessary / optional</th></tr>
-    <tr><td>Cookies</td><td>No</td><td>—</td><td>—</td></tr>
-    <tr><td>Local storage</td><td>Yes, one entry (<code>exotic-notice</code>)</td><td>Remembers that you dismissed the cookie notice, so it is not shown again. Nothing else is stored.</td><td>Necessary for the notice to work</td></tr>
-    <tr><td>Session storage</td><td>No</td><td>—</td><td>—</td></tr>
-    <tr><td>IndexedDB, fingerprinting, tracking pixels</td><td>No</td><td>—</td><td>—</td></tr>
-  </table>
-  <p>We set no cookies. The first time you visit, a notice at the bottom of the page tells you this; clicking Accept saves that one local-storage entry so the notice does not return. You can remove it at any time by clearing this site’s data in your browser, and the notice will appear again. External services you reach through this site may handle data under their own policies (sections 4–7). If we ever add optional features such as analytics, they will be off by default, you will be asked for consent, and this policy will be updated first.</p>
-
-  <h2>3. Aether (built-in AI)</h2>
-  <p><strong>Status.</strong> Aether is planned and not yet available, so no Aether data is processed today. It will be optional and can be disabled in settings.</p>
-  <p><strong>AI processing.</strong> When Aether is used, your messages are sent to the AI provider currently in use, either directly or through exotic’s own API backend that forwards them. That provider processes the messages under its own privacy terms, which apply in addition to this policy. Providers may change over time, and the current provider will be named here before release. Do not send anything through Aether that you would not want a third-party AI service to process.</p>
-  <p><strong>Chat history.</strong> It has not yet been decided whether history will be stored locally or on a server. Before release we will state here where it is stored, how you delete it and how long it is kept, and we will not release Aether before that is documented.</p>
-
-  <h2>4. Hosting: GitHub Pages</h2>
-  <p>This website is hosted on GitHub Pages. GitHub may process IP addresses and technical information (such as browser type and request times) through hosting and server logs. We do not receive or control these logs. See GitHub’s privacy statement.</p>
-
-  <h2>5. Google Fonts</h2>
-  <p>The website loads fonts from Google Fonts. When you open the site, your browser contacts Google’s servers, and Google may receive technical information such as your IP address and browser details. See Google’s privacy policy.</p>
-
-  <h2>6. Third-party services</h2>
-  <table>
-    <tr><th>Service</th><th>Used for</th><th>Data involved</th></tr>
-    <tr><td>GitHub Pages (GitHub)</td><td>Website hosting</td><td>IP address, technical request data, server logs</td></tr>
-    <tr><td>Google Fonts (Google)</td><td>Typefaces</td><td>IP address, technical request data</td></tr>
-    <tr><td>Discord</td><td>Community; only if you click our Discord links</td><td>Handled by Discord under its own policy</td></tr>
-    <tr><td>Proton Mail</td><td>Email contact</td><td>Your address and message, if you write to us</td></tr>
-    <tr><td>AI providers</td><td>Aether (not yet released)</td><td>Messages you send to Aether; providers will be listed here before release</td></tr>
-  </table>
-
-  <h2>7. Email</h2>
-  <p>If you write to us, we receive your email address and message and use them only to answer you.</p>
-
-  <h2>8. Retention</h2>
-  <ul>
-    <li><strong>Website visits:</strong> we store nothing on our side. Logs at GitHub and Google follow their own retention rules.</li>
-    <li><strong>Notice choice:</strong> the local-storage entry stays in your browser until you clear site data. It never leaves your device.</li>
-    <li><strong>Emails:</strong> kept only as long as needed to handle your request, then deleted. We may keep them longer where the law requires.</li>
-    <li><strong>Aether chat history:</strong> to be specified before release (section 3).</li>
-  </ul>
-
-  <h2>9. Your rights (GDPR)</h2>
-  <p>Where the GDPR applies, you have the right to access your personal data, have it corrected or erased, restrict or object to its processing, and receive it in a portable format. Where processing is based on consent, you can withdraw it at any time. In practice, the personal data we hold is limited to emails you send us. To use a right, write to the address below. You also have the right to complain to the Swedish Authority for Privacy Protection (IMY, imy.se) or your local data protection authority.</p>
-
-  <h2>10. Security</h2>
-  <p>The website is a static site with no login, no forms and no database. We keep HTTPS enabled on GitHub Pages and avoid third-party scripts, apart from the fonts listed above. We do not claim protection beyond that: no online service can guarantee absolute security, and security measures for the browser and Aether will be described when those exist.</p>
-
-  <h2>11. Controller and contact</h2>
-  <p>The controller for personal data described in this policy is the exotic project. Contact: <a href="mailto:exotic.browser@protonmail.com">exotic.browser@protonmail.com</a>.</p>
-
-  <h2>12. Changes</h2>
-  <p>We will update this policy and its date whenever it actually changes, for example when Aether is released.</p>
+  <div data-content="EXOTIC_PRIVACY"></div>
 </main>
+<script src="content/privacy.js"></script>
+<script src="render.js"></script>
 <script src="consent.js"></script>
 </body>
 </html>

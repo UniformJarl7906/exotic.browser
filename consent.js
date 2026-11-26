@@ -14,7 +14,8 @@
     '<button class="btn primary" type="button">Accept</button></div>';
   bar.querySelector('button').onclick = function () {
     try { localStorage.setItem(KEY, 'accepted'); } catch (e) {}
-    bar.remove();
+    bar.classList.add('hide');
+    setTimeout(function () { bar.remove(); }, 600);
   };
   document.body.appendChild(bar);
 })();

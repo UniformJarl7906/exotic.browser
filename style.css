@@ -119,3 +119,9 @@ footer .brand img{height:30px}
 .consent .btn{padding:10px 22px;font-size:.92rem;cursor:pointer;font-family:inherit}
 .consent .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.5);background:none}
 @media(max-width:640px){.consent{flex-direction:column;align-items:stretch;text-align:center}.consent-btns{justify-content:center}}
+
+/* consent slide-down + dev text */
+.consent{transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease}
+.consent.hide{transform:translate(-50%,170%);opacity:0;pointer-events:none}
+#dev-content p{max-width:620px;color:var(--mute);font-size:1.08rem;margin-bottom:14px}
+#dev-content h2{margin-bottom:18px}
