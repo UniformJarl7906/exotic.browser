@@ -41,6 +41,6 @@
   }
   document.querySelectorAll('[data-content]').forEach(function (el) {
     var t = window[el.getAttribute('data-content')];
-    el.innerHTML = t ? render(t) : '<p>Content could not be loaded.</p>';
+    el.innerHTML = t ? render(t) : '<p>Content could not be loaded. Check that the matching text file (privacy-text.js or development-text.js) is in the same folder as this page.</p>';
   });
 })();
