@@ -61,14 +61,14 @@ The website loads fonts from Google Fonts. When you open the site, your browser 
 | Google Fonts (Google) | Typefaces | IP address, technical request data |
 | Discord | Community, only if you click our Discord links | Handled by Discord under its own policy |
 | Proton Mail | Email contact | Your address and message, if you write to us |
-| GoFundMe | Optional donations, only if you choose to donate | Handled by GoFundMe under its own policy. Its widget and script load only after you pick GoFundMe in the donate window. |
+| GoFundMe | Optional donations, only if you choose to donate | Handled by GoFundMe under its own policy. Its widget loads only after you pick GoFundMe in the donate window. |
 | AI providers | Aether (not yet released) | Messages you send to Aether. Providers will be listed here before release. |
 
 ## 7. Email and donations
 
 If you write to us, we receive your email address and message and use them only to answer you.
 
-Donations are optional and made through GoFundMe. When you press Donate and choose GoFundMe, the window offers a widget, a QR code and a link. GoFundMe's script is loaded only at that point, and your browser then contacts GoFundMe, which may receive technical information such as your IP address. Payments and any information you give when donating are handled by GoFundMe under GoFundMe's own privacy policy, not by us. We do not process payments or store donor details.
+Donations are optional and made through GoFundMe. When you press Donate and choose GoFundMe, the window offers a widget, a QR code and a link. The GoFundMe widget is loaded only at that point, and your browser then contacts GoFundMe, which may receive technical information such as your IP address. Payments and any information you give when donating are handled by GoFundMe under GoFundMe's own privacy policy, not by us. We do not process payments or store donor details.
 
 ## 8. Retention
 
