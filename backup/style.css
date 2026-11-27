@@ -104,3 +104,24 @@ body.dark .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
 /* keep logo proportions */
 .brand img{height:34px;width:auto;object-fit:contain}
 footer .brand img{height:30px}
+
+.doc table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:.95rem}
+.doc th,.doc td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.doc th{font-weight:500;color:var(--navy)}
+.doc ul{padding-left:20px;margin:8px 0}.doc li{margin:6px 0}
+.doc .note{margin:0 0 6px}
+@media(max-width:600px){.doc table{display:block;overflow-x:auto}}
+
+/* consent notice */
+.consent{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;width:min(920px,calc(100% - 32px));display:flex;gap:20px;align-items:center;justify-content:space-between;padding:18px 22px;border-radius:24px;background:rgba(11,35,64,.92);backdrop-filter:blur(14px);border:1px solid rgba(143,208,240,.25);box-shadow:0 18px 50px rgba(5,15,30,.35);color:#dcecf9;font-size:.93rem;line-height:1.5}
+.consent p{margin:0;color:#b9d6ec}.consent strong{color:#fff;font-weight:500}
+.consent-btns{display:flex;gap:10px;flex-shrink:0}
+.consent .btn{padding:10px 22px;font-size:.92rem;cursor:pointer;font-family:inherit}
+.consent .btn.ghost{color:#fff;border:1px solid rgba(255,255,255,.5);background:none}
+@media(max-width:640px){.consent{flex-direction:column;align-items:stretch;text-align:center}.consent-btns{justify-content:center}}
+
+/* consent slide-down + dev text */
+.consent{transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .45s ease}
+.consent.hide{transform:translate(-50%,170%);opacity:0;pointer-events:none}
+#dev-content p{max-width:620px;color:var(--mute);font-size:1.08rem;margin-bottom:14px}
+#dev-content h2{margin-bottom:18px}
