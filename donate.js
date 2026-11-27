@@ -15,15 +15,10 @@
     if (built) return;
     built = true;
     box.appendChild(document.getElementById('gfm-template').content.cloneNode(true));
-    var logo = document.querySelector('.wordmark img');
-    box.querySelectorAll('.opt-logo').forEach(function (i) { if (logo) i.src = logo.src; });
-    // The widget is only loaded now, after the visitor chose GoFundMe.
-    var holder = box.querySelector('.gfm-frame');
-    var f = document.createElement('iframe');
-    f.src = holder.getAttribute('data-url');
-    f.title = 'GoFundMe fundraiser';
-    f.loading = 'lazy';
-    f.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
-    holder.appendChild(f);
+    // Load GoFundMe's embed script only after the visitor chooses GoFundMe.
+    var embedScript = document.createElement('script');
+    embedScript.defer = true;
+    embedScript.src = 'https://www.gofundme.com/static/js/embed.js';
+    document.body.appendChild(embedScript);
   };
 })();
