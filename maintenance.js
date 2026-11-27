@@ -1,7 +1,7 @@
 // Maintenance mode — live check. Shows/hides a full-screen notice when toggled in the admin panel.
 (function () {
   var BIN_ID = 'RH4ZGPe9uvxuI0';
-  var POLL_MS = 15000;
+  var POLL_MS = 10000;
   var overlay = null;
 
   var css = ''
@@ -78,4 +78,9 @@
 
   check();
   setInterval(check, POLL_MS);
+  // Re-check instantly when the visitor returns to the tab.
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) check();
+  });
+  window.addEventListener('focus', check);
 })();
