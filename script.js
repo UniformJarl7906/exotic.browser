@@ -20,6 +20,17 @@
     document.body.classList.toggle('dark', p > 0.5);
     nav.classList.toggle('scrolled', window.scrollY > 20);
   }
+  // Smooth-scroll to sections without putting #section in the address bar.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+  });
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   window.addEventListener('scroll', paint, { passive: true });
   paint();
 })();

@@ -15,6 +15,8 @@
     if (built) return;
     built = true;
     box.appendChild(document.getElementById('gfm-template').content.cloneNode(true));
+    var logo = document.querySelector('.wordmark img');
+    box.querySelectorAll('.opt-logo').forEach(function (i) { if (logo) i.src = logo.src; });
     // The widget is only loaded now, after the visitor chose GoFundMe.
     var holder = box.querySelector('.gfm-frame');
     var f = document.createElement('iframe');
