@@ -126,3 +126,6 @@ footer .brand img{height:30px}
 #dev-content p{max-width:620px;color:var(--mute);font-size:1.08rem;margin-bottom:14px}
 #dev-content h2{margin-bottom:18px}
 
+
+.support-link{margin-left:18px;padding:9px 20px;font-size:.9rem}
+@media(max-width:760px){#menu .support-link{margin:8px 0 0;padding:12px 20px;align-self:flex-start}}
