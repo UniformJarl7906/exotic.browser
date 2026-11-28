@@ -1,12 +1,10 @@
-// exotic admin panel — client-side only (static hosting, no server).
+// exotic admin panel - client-side only (static hosting, no server).
+// No secret is stored in this file. The owner types the admin key (the jsonstorage
+// write key) at login; it is kept in memory only and is gone when the tab is closed or reloaded.
 (function () {
-  var BIN_ID = 'RH4ZGPe9uvxuI0';
+  var BIN_ID = 'RH4ZGPe9uvxuI0'; // public on purpose: reading the status needs no key. Change it if you create a new bin.
   var BIN_URL = 'https://jsonstorage.com/' + BIN_ID;
-  var BIN_KEY = 'aUrP0a7rBUuNn99q6lfBgpxhd5SMJo0c';
-  // SHA-256 of the admin password. NOTE: this is obfuscation, not real security —
-  // anyone who reads this file can bypass the login. GitHub Pages has no server auth.
-  var PASS_HASH = 'c6dc9b4f7ca78a1116af3b91c2ca35dc4ad9919f333bd51d4b1e61cac5a2da32';
-  var SESSION_KEY = 'exotic_admin';
+  var key = null;
 
   var loginView = document.getElementById('login-view');
   var dashView = document.getElementById('dash-view');
@@ -16,15 +14,7 @@
   var statusText = document.getElementById('status-text');
   var statusDesc = document.getElementById('status-desc');
   var toggle = document.getElementById('mt-toggle');
-
-  function sha256(text) {
-    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
-      .then(function (buf) {
-        return Array.prototype.map.call(new Uint8Array(buf), function (b) {
-          return b.toString(16).padStart(2, '0');
-        }).join('');
-      });
-  }
+  var pw = document.getElementById('pw');
 
   function setMsg(t, ok) {
     dashMsg.textContent = t || '';
@@ -41,66 +31,82 @@
       : 'Visitors see the normal site.';
   }
 
+  function getState() {
+    return fetch(BIN_URL + '?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject('net'); });
+  }
+
+  function put(data) {
+    return fetch(BIN_URL, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Bin-Key': key },
+      body: JSON.stringify(data)
+    }).then(function (r) {
+      if (r.status === 401 || r.status === 403) return Promise.reject('auth');
+      if (!r.ok) return Promise.reject('net');
+    });
+  }
+
   function refresh() {
     setMsg('Loading…');
-    return fetch(BIN_URL + '?_=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    return getState()
       .then(function (data) { render(data); setMsg(''); })
       .catch(function () { setMsg('Could not reach status service.', false); });
+  }
+
+  function showDash() {
+    loginView.classList.add('off');
+    dashView.classList.add('on');
+    refresh();
   }
 
   toggle.addEventListener('change', function () {
     var want = toggle.checked;
     toggle.disabled = true;
     setMsg(want ? 'Enabling maintenance mode…' : 'Disabling maintenance mode…');
-    fetch(BIN_URL, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Bin-Key': BIN_KEY },
-      body: JSON.stringify({ maintenance: want, message: '' })
-    })
-      .then(function (r) { if (!r.ok) return Promise.reject(); })
+    put({ maintenance: want, message: '' })
       .then(refresh)
       .then(function () {
-        setMsg(want ? 'Maintenance mode is ON — visitors now see the notice.'
-                    : 'Maintenance mode is OFF — site is back to normal.', true);
+        setMsg(want ? 'Maintenance mode is ON - visitors now see the notice.'
+                    : 'Maintenance mode is OFF - site is back to normal.', true);
       })
       .catch(function () {
         toggle.checked = !want;
         render({ maintenance: !want });
-        setMsg('Update failed — try again.', false);
+        setMsg('Update failed - try again.', false);
       })
       .finally(function () { toggle.disabled = false; });
   });
 
   document.getElementById('login-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var pw = document.getElementById('pw').value;
+    var typed = pw.value.trim();
     loginErr.textContent = '';
-    sha256(pw).then(function (hash) {
-      if (hash === PASS_HASH) {
-        sessionStorage.setItem(SESSION_KEY, '1');
-        loginView.classList.add('off');
-        dashView.classList.add('on');
-        refresh();
-      } else {
-        loginErr.textContent = 'Wrong password.';
-        document.getElementById('pw').value = '';
-        document.getElementById('pw').focus();
-      }
-    });
+    if (!typed) return;
+    key = typed;
+    loginErr.textContent = 'Checking…';
+    // Verify the key by re-saving the current status unchanged.
+    getState()
+      .catch(function () { return { maintenance: false, message: '' }; })
+      .then(function (data) { return put(data || { maintenance: false, message: '' }); })
+      .then(function () {
+        loginErr.textContent = '';
+        pw.value = '';
+        showDash();
+      })
+      .catch(function (why) {
+        key = null;
+        loginErr.textContent = why === 'auth' ? 'Wrong key.' : 'Could not reach status service.';
+        pw.value = '';
+        pw.focus();
+      });
   });
 
   document.getElementById('logout-btn').addEventListener('click', function () {
-    sessionStorage.removeItem(SESSION_KEY);
+    key = null;
     dashView.classList.remove('on');
     loginView.classList.remove('off');
-    document.getElementById('pw').value = '';
+    pw.value = '';
     loginErr.textContent = '';
   });
-
-  if (sessionStorage.getItem(SESSION_KEY) === '1') {
-    loginView.classList.add('off');
-    dashView.classList.add('on');
-    refresh();
-  }
 })();
