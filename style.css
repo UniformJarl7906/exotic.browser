@@ -169,6 +169,13 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,dialog.modal::-webkit-scrollbar{
 dialog.modal{scrollbar-width:none}
 @media(max-width:820px){.opts{grid-template-columns:1fr}}
 
+/* donate: LTC copy */
+#ltc-box{margin-top:20px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(143,208,240,.2);text-align:center}
+.ltc-label{color:#9db8d0;font-size:.9rem;margin:0 0 10px}
+.ltc-addr{display:block;width:100%;padding:12px 14px;border-radius:12px;border:1px dashed rgba(143,208,240,.4);background:rgba(143,208,240,.08);color:#dcecf9;font:500 .85rem/1.4 'Courier New',monospace;cursor:pointer;word-break:break-all}
+.ltc-addr:hover{background:rgba(143,208,240,.16)}
+.ltc-copied{color:#7ee2a8;font-size:.9rem;margin:10px 0 0;font-weight:500}
+
 /* donate menu: GoFundMe is a direct link */
 dialog.modal{width:min(460px,calc(100% - 32px))}
 a.provider{display:inline-block;text-decoration:none}

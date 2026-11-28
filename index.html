@@ -98,8 +98,16 @@
 <dialog id="donate-dialog" class="modal" aria-label="Donate">
   <button class="modal-x" id="donate-close" type="button" aria-label="Close">×</button>
   <h3>Choose how to donate</h3>
-  <div class="providers"><a class="provider" id="pick-gofundme" href="https://www.gofundme.com/f/help-build-exotic-browse-beyond-ordinary/cl/o?lang=en_SE&amp;ts=1795803431" target="_blank" rel="noopener">GoFundMe</a></div>
-  <p class="modal-sub">Opens our fundraiser on GoFundMe in a new tab.</p>
+  <div class="providers">
+    <a class="provider" id="pick-gofundme" href="https://www.gofundme.com/f/help-build-exotic-browse-beyond-ordinary/cl/o?lang=en_SE&amp;ts=1795803431" target="_blank" rel="noopener">GoFundMe</a>
+    <button class="provider" id="pick-ltc" type="button">LTC</button>
+  </div>
+  <p class="modal-sub" id="donate-hint">Opens our fundraiser on GoFundMe in a new tab.</p>
+  <div id="ltc-box" hidden>
+    <p class="ltc-label">Litecoin — click the address to copy it:</p>
+    <button class="ltc-addr" id="ltc-addr" type="button" title="Click to copy">LUCJUk4AhCSRLLLTdqbAd1pP7fGdDga6jY</button>
+    <p class="ltc-copied" id="ltc-copied" hidden>Copied to clipboard ✓</p>
+  </div>
 </dialog>
 
 </main>
