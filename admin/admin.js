@@ -15,10 +15,6 @@
   var statusDesc = document.getElementById('status-desc');
   var toggle = document.getElementById('mt-toggle');
   var msgInput = document.getElementById('mt-message');
-  var sitePreviewBtn = document.getElementById('site-preview');
-  var siteFrameWrap = document.getElementById('site-frame-wrap');
-  var siteFrame = document.getElementById('site-frame');
-  var fsBtn = document.getElementById('fs-btn');
   var pw = document.getElementById('pw');
 
   function setMsg(t, ok) {
@@ -107,24 +103,6 @@
         pw.value = '';
         pw.focus();
       });
-  });
-
-  sitePreviewBtn.addEventListener('click', function () {
-    var show = siteFrameWrap.hidden;
-    if (show) siteFrame.src = '../index.html'; // bypass flag keeps maintenance off inside the frame
-    siteFrameWrap.hidden = !show;
-    sitePreviewBtn.textContent = show ? 'Hide' : 'Preview';
-  });
-
-  fsBtn.addEventListener('click', function () {
-    if (document.fullscreenElement === siteFrameWrap) {
-      document.exitFullscreen();
-    } else if (siteFrameWrap.requestFullscreen) {
-      siteFrameWrap.requestFullscreen();
-    }
-  });
-  document.addEventListener('fullscreenchange', function () {
-    fsBtn.textContent = document.fullscreenElement === siteFrameWrap ? '🗗' : '⛶';
   });
 
   document.getElementById('logout-btn').addEventListener('click', function () {
