@@ -168,3 +168,8 @@ html{scrollbar-width:none;-ms-overflow-style:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar,dialog.modal::-webkit-scrollbar{display:none}
 dialog.modal{scrollbar-width:none}
 @media(max-width:820px){.opts{grid-template-columns:1fr}}
+
+/* donate menu: GoFundMe is a direct link */
+dialog.modal{width:min(460px,calc(100% - 32px))}
+a.provider{display:inline-block;text-decoration:none}
+.modal-sub{margin:18px 0 0;font-size:.92rem}

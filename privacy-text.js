@@ -16,7 +16,7 @@ window.EXOTIC_PRIVACY = `
 
 > Short version: exotic has no analytics, no ad tracking and does not collect user data. The only thing saved is one small entry in your own browser that remembers your cookie-notice choice. It never leaves your device.
 
-~ Last updated: 27 November 2026
+~ Last updated: 28 November 2026
 
 ## 1. What exotic collects
 
@@ -24,7 +24,7 @@ exotic has no analytics of its own, no advertising or marketing tracking, no acc
 
 The one thing stored is a local-storage entry in your own browser that remembers that you accepted the cookie notice (section 2). It stays on your device and is never sent to us.
 
-This is separate from the technical processing done by external providers that deliver the site (hosting, fonts). That processing happens at those providers and under their policies. See sections 4 to 7.
+This is separate from the technical processing done by external providers that deliver the site (hosting, fonts, maintenance status). That processing happens at those providers and under their policies. See sections 4 to 7.
 
 ## 2. Cookies and local storage
 
@@ -61,14 +61,15 @@ The website loads fonts from Google Fonts. When you open the site, your browser 
 | Google Fonts (Google) | Typefaces | IP address, technical request data |
 | Discord | Community, only if you click our Discord links | Handled by Discord under its own policy |
 | Proton Mail | Email contact | Your address and message, if you write to us |
-| GoFundMe | Optional donations, only if you choose to donate | Handled by GoFundMe under its own policy. Its widget loads only after you pick GoFundMe in the donate window. |
+| GoFundMe | Optional donations, only if you choose to donate | Only if you click the GoFundMe button: you leave this site and GoFundMe handles your visit under its own policy. Nothing from GoFundMe loads on this site. |
+| jsonstorage.com | Checks whether maintenance mode is switched on | IP address and technical request data. The check runs when a page opens and repeats while it stays open. No personal data is sent by us. |
 | AI providers | Aether (not yet released) | Messages you send to Aether. Providers will be listed here before release. |
 
 ## 7. Email and donations
 
 If you write to us, we receive your email address and message and use them only to answer you.
 
-Donations are optional and made through GoFundMe. When you press Donate and choose GoFundMe, the window offers a widget, a QR code and a link. The GoFundMe widget is loaded only at that point, and your browser then contacts GoFundMe, which may receive technical information such as your IP address. Payments and any information you give when donating are handled by GoFundMe under GoFundMe's own privacy policy, not by us. We do not process payments or store donor details.
+Donations are optional and made through GoFundMe. When you press Donate and choose GoFundMe, you are taken to our fundraiser page on GoFundMe in a new tab. Nothing from GoFundMe is loaded on this site before you click. Once you open that page, GoFundMe handles your visit, the payment and any information you give under GoFundMe's own privacy policy, not us. We do not process payments or store donor details.
 
 ## 8. Retention
 
@@ -83,7 +84,7 @@ Where the GDPR applies, you have the right to access your personal data, have it
 
 ## 10. Security
 
-The website is a static site with no login, no forms and no database. We keep HTTPS enabled on GitHub Pages and avoid third-party scripts, apart from the fonts listed above. We do not claim protection beyond that: no online service can guarantee absolute security, and security measures for the browser and Aether will be described when those exist.
+The website is a static site with no login, no forms and no database. We keep HTTPS enabled on GitHub Pages and load no third-party scripts. The only third-party requests the site makes are the ones listed in section 6. We do not claim protection beyond that: no online service can guarantee absolute security, and security measures for the browser and Aether will be described when those exist.
 
 ## 11. Controller and contact
 

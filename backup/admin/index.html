@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — exotic</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+html,body{min-height:100%}
+body{display:flex;align-items:center;justify-content:center;padding:24px;background:#a9cdea}
+.admin-card{width:min(430px,100%);padding:38px 32px;border-radius:32px;background:rgba(255,255,255,.72);border:1px solid var(--line);box-shadow:0 24px 60px rgba(11,35,64,.14);text-align:center;backdrop-filter:blur(10px)}
+.admin-card img{height:56px;width:auto;margin-bottom:10px}
+.admin-card .eyebrow{display:block;margin-bottom:6px}
+.admin-card h1{font-size:1.5rem;font-weight:500;color:var(--navy);margin-bottom:4px}
+.admin-card .sub{color:var(--mute);font-size:.95rem;margin-bottom:24px}
+.admin-card label{display:block;text-align:left;font-size:.85rem;color:var(--mute);margin-bottom:6px;letter-spacing:.06em}
+.admin-card input[type=password]{width:100%;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.9);font:inherit;font-size:1rem;color:var(--text);outline:none;transition:border-color .2s}
+.admin-card input[type=password]:focus{border-color:var(--blue)}
+.admin-card .btn.primary{width:100%;margin-top:16px;cursor:pointer;font-family:inherit}
+.err{color:#c0392b;font-size:.9rem;margin-top:12px;min-height:1.2em}
+/* dashboard */
+.dash{display:none;text-align:left}
+.dash.on{display:block}
+.login.off{display:none}
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border-radius:99px;font-size:.9rem;font-weight:500;margin-bottom:22px;border:1px solid var(--line)}
+.status-pill .dot{width:9px;height:9px;border-radius:50%}
+.status-pill.up .dot{background:#2ecc71;box-shadow:0 0 0 4px rgba(46,204,113,.18)}
+.status-pill.down .dot{background:#e67e22;box-shadow:0 0 0 4px rgba(230,126,34,.18)}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.6);border:1px solid var(--line);margin-bottom:14px}
+.toggle-row p{margin:0;font-size:.95rem;color:var(--text)}
+.toggle-row small{display:block;color:var(--mute);font-size:.8rem;margin-top:3px}
+.switch{position:relative;width:56px;height:30px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .track{position:absolute;inset:0;border-radius:99px;background:rgba(79,169,216,.25);transition:.25s;cursor:pointer}
+.switch .track:before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:linear-gradient(90deg,var(--sky),var(--deep))}
+.switch input:checked + .track:before{transform:translateX(26px)}
+.switch input:disabled + .track{opacity:.55;cursor:wait}
+.dash-msg{font-size:.88rem;color:var(--mute);margin-top:14px;min-height:1.2em;text-align:center}
+.back-site{display:block;margin-top:20px;color:var(--blue);font-size:.9rem}
+.back-site:hover{text-decoration:underline}
+.logout{background:none;border:0;color:var(--mute);font:inherit;font-size:.85rem;cursor:pointer;padding:0;margin-top:16px;display:block;margin-left:auto;margin-right:auto}
+.logout:hover{color:var(--deep)}
+</style>
+</head>
+<body>
+<main class="admin-card">
+  <img src="../logo.png" alt="exotic">
+  <p class="eyebrow">admin</p>
+  <h1>exotic dashboard</h1>
+
+  <div class="login" id="login-view">
+    <p class="sub">Enter the admin password to continue.</p>
+    <form id="login-form" autocomplete="off">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" placeholder="••••••••••" required autofocus>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+    <p class="err" id="login-err"></p>
+  </div>
+
+  <div class="dash" id="dash-view">
+    <div style="text-align:center">
+      <span class="status-pill up" id="status-pill"><span class="dot"></span><span id="status-text">Site online</span></span>
+    </div>
+    <div class="toggle-row">
+      <div>
+        <p>Maintenance mode</p>
+        <small id="status-desc">Visitors see the normal site.</small>
+      </div>
+      <label class="switch" title="Toggle maintenance mode">
+        <input type="checkbox" id="mt-toggle">
+        <span class="track"></span>
+      </label>
+    </div>
+    <p class="dash-msg" id="dash-msg"></p>
+    <a class="back-site" href="../index.html">← Back to exotic</a>
+    <button class="logout" id="logout-btn" type="button">Log out</button>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
