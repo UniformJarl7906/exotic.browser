@@ -95,10 +95,7 @@
 
   window.exoticMT = { show: show, hide: hide };
 
-  var isPreview = false;
-  try { isPreview = new URLSearchParams(location.search).has('preview'); } catch (e) {}
-
-  if (!window.__exoticMT_noAuto && !isPreview) {
+  if (!window.__exoticMT_noAuto) {
     function apply(data) {
       var bypass = false;
       try { bypass = localStorage.getItem('exotic_mt_bypass') === '1'; } catch (e) {}
