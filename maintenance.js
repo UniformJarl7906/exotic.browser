@@ -1,7 +1,10 @@
 // Maintenance mode — live check. Shows/hides a full-screen notice when toggled in the admin panel.
+// Exposes window.exoticMT.show(data) / .hide() for previews. Set window.__exoticMT_noAuto = true
+// before loading this script to disable the automatic polling (used by the admin page).
 (function () {
   var BIN_ID = 'RH4ZGPe9uvxuI0';
   var POLL_MS = 10000;
+  var ASSET = window.__exoticMT_base || '';
   var overlay = null;
 
   var css = ''
@@ -16,7 +19,9 @@
     + '.mt-foot nav a{color:#9db8d0;margin-left:22px;transition:color .2s}'
     + '.mt-foot nav a:first-child{margin-left:0}'
     + '.mt-foot nav a:hover{color:#fff}'
-    + '.mt-foot p{margin:0}';
+    + '.mt-foot p{margin:0}'
+    + '.mt-exit{position:fixed;right:18px;bottom:18px;z-index:100000;padding:9px 18px;border-radius:99px;border:1px solid rgba(143,208,240,.4);background:rgba(11,35,64,.85);color:#8fd0f0;font:500 .85rem Outfit,sans-serif;cursor:pointer}'
+    + '.mt-exit:hover{background:rgba(41,168,216,.25)}';
 
   function build() {
     var st = document.createElement('style');
@@ -28,7 +33,7 @@
     overlay.className = 'mt-overlay';
     overlay.innerHTML =
       '<main class="mt-main">'
-      + '<img class="mt-logo" src="logo.png" alt="exotic">'
+      + '<img class="mt-logo" src="' + ASSET + 'logo.png" alt="exotic">'
       + '<p class="mt-eyebrow">maintenance</p>'
       + '<h1 class="mt-title">exotic is taking a short break</h1>'
       + '<p class="mt-sub">We are performing scheduled maintenance to make exotic better. Please check back soon.</p>'
@@ -50,37 +55,57 @@
     });
   }
 
-  function apply(data) {
-    var on = !!(data && data.maintenance === true);
-    if (on && !overlay) build();
-    if (!overlay) return;
-    if (on) {
-      var custom = overlay.querySelector('#mt-custom');
-      if (data.message) {
-        custom.textContent = data.message;
-        custom.hidden = false;
-      } else {
-        custom.hidden = true;
-        custom.textContent = '';
-      }
-      if (!overlay.isConnected) document.body.appendChild(overlay);
-    } else if (overlay.isConnected) {
-      overlay.remove();
+  function show(data, preview) {
+    if (!overlay) build();
+    var custom = overlay.querySelector('#mt-custom');
+    if (data && data.message) {
+      custom.textContent = data.message;
+      custom.hidden = false;
+    } else {
+      custom.hidden = true;
+      custom.textContent = '';
     }
+    var old = document.getElementById('mt-exit');
+    if (old) old.remove();
+    if (preview) {
+      var exit = document.createElement('button');
+      exit.id = 'mt-exit';
+      exit.className = 'mt-exit';
+      exit.type = 'button';
+      exit.textContent = 'Exit preview';
+      exit.onclick = hide;
+      document.body.appendChild(exit);
+    }
+    if (!overlay.isConnected) document.body.appendChild(overlay);
   }
 
-  function check() {
-    fetch('https://jsonstorage.com/' + BIN_ID + '?_=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(apply)
-      .catch(function () { /* fail open — leave the page as is */ });
+  function hide() {
+    if (overlay && overlay.isConnected) overlay.remove();
+    var exit = document.getElementById('mt-exit');
+    if (exit) exit.remove();
   }
 
-  check();
-  setInterval(check, POLL_MS);
-  // Re-check instantly when the visitor returns to the tab.
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) check();
-  });
-  window.addEventListener('focus', check);
+  window.exoticMT = { show: show, hide: hide };
+
+  if (!window.__exoticMT_noAuto) {
+    function apply(data) {
+      if (data && data.maintenance === true) show(data, false);
+      else hide();
+    }
+
+    function check() {
+      fetch('https://jsonstorage.com/' + BIN_ID + '?_=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(apply)
+        .catch(function () { /* fail open — leave the page as is */ });
+    }
+
+    check();
+    setInterval(check, POLL_MS);
+    // Re-check instantly when the visitor returns to the tab.
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) check();
+    });
+    window.addEventListener('focus', check);
+  }
 })();

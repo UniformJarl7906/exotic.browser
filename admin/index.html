@@ -77,11 +77,27 @@ body{display:flex;align-items:center;justify-content:center;padding:24px;backgro
         <span class="track"></span>
       </label>
     </div>
+    <div class="toggle-row" style="flex-direction:column;align-items:stretch;gap:12px">
+      <div>
+        <p>Custom message <small style="font-weight:400">(optional, shown on the maintenance screen)</small></p>
+      </div>
+      <input type="text" id="mt-message" placeholder="e.g. Back in 30 minutes" maxlength="200"
+        style="width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.9);font:inherit;font-size:.95rem;color:var(--text);outline:none">
+    </div>
+    <div class="toggle-row">
+      <div>
+        <p>Preview</p>
+        <small>See the maintenance screen exactly as visitors will.</small>
+      </div>
+      <button class="btn ghost" id="mt-preview" type="button" style="padding:10px 22px">Preview</button>
+    </div>
     <p class="dash-msg" id="dash-msg"></p>
     <a class="back-site" href="../index.html">← Back to exotic</a>
     <button class="logout" id="logout-btn" type="button">Log out</button>
   </div>
 </main>
+<script>window.__exoticMT_noAuto = true; window.__exoticMT_base = '../';</script>
+<script src="../maintenance.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

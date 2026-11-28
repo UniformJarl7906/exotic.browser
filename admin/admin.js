@@ -14,6 +14,8 @@
   var statusText = document.getElementById('status-text');
   var statusDesc = document.getElementById('status-desc');
   var toggle = document.getElementById('mt-toggle');
+  var msgInput = document.getElementById('mt-message');
+  var previewBtn = document.getElementById('mt-preview');
   var pw = document.getElementById('pw');
 
   function setMsg(t, ok) {
@@ -29,6 +31,7 @@
     statusDesc.textContent = on
       ? 'Visitors see the maintenance screen.'
       : 'Visitors see the normal site.';
+    if (document.activeElement !== msgInput) msgInput.value = (data && data.message) || '';
   }
 
   function getState() {
@@ -64,7 +67,7 @@
     var want = toggle.checked;
     toggle.disabled = true;
     setMsg(want ? 'Enabling maintenance mode…' : 'Disabling maintenance mode…');
-    put({ maintenance: want, message: '' })
+    put({ maintenance: want, message: msgInput.value.trim() })
       .then(refresh)
       .then(function () {
         setMsg(want ? 'Maintenance mode is ON - visitors now see the notice.'
@@ -100,6 +103,23 @@
         pw.value = '';
         pw.focus();
       });
+  });
+
+  previewBtn.addEventListener('click', function () {
+    if (document.getElementById('mt-overlay')) {
+      window.exoticMT.hide();
+      previewBtn.textContent = 'Preview';
+    } else {
+      window.exoticMT.show({ message: msgInput.value.trim() }, true);
+      previewBtn.textContent = 'Hide preview';
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.getElementById('mt-overlay')) {
+      window.exoticMT.hide();
+      previewBtn.textContent = 'Preview';
+    }
   });
 
   document.getElementById('logout-btn').addEventListener('click', function () {
