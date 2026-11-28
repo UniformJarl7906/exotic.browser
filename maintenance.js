@@ -95,11 +95,13 @@
 
   window.exoticMT = { show: show, hide: hide };
 
-  if (!window.__exoticMT_noAuto) {
+  // Never cover embedded previews — a framed page always shows the real site.
+  var framed = true;
+  try { framed = window.self !== window.top; } catch (e) {}
+
+  if (!window.__exoticMT_noAuto && !framed) {
     function apply(data) {
-      var bypass = false;
-      try { bypass = localStorage.getItem('exotic_mt_bypass') === '1'; } catch (e) {}
-      if (data && data.maintenance === true && !bypass) show(data, false);
+      if (data && data.maintenance === true) show(data, false);
       else hide();
     }
 

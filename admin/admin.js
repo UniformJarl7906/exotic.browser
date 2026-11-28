@@ -15,6 +15,9 @@
   var statusDesc = document.getElementById('status-desc');
   var toggle = document.getElementById('mt-toggle');
   var msgInput = document.getElementById('mt-message');
+  var sitePreviewBtn = document.getElementById('site-preview');
+  var siteFrameWrap = document.getElementById('site-frame-wrap');
+  var siteFrame = document.getElementById('site-frame');
   var pw = document.getElementById('pw');
 
   function setMsg(t, ok) {
@@ -94,7 +97,6 @@
       .then(function () {
         loginErr.textContent = '';
         pw.value = '';
-        try { localStorage.setItem('exotic_mt_bypass', '1'); } catch (e) {}
         showDash();
       })
       .catch(function (why) {
@@ -105,9 +107,15 @@
       });
   });
 
+  sitePreviewBtn.addEventListener('click', function () {
+    var show = siteFrameWrap.hidden;
+    if (show) siteFrame.src = '../index.html'; // framed pages never show maintenance
+    siteFrameWrap.hidden = !show;
+    sitePreviewBtn.textContent = show ? 'Hide' : 'Preview';
+  });
+
   document.getElementById('logout-btn').addEventListener('click', function () {
     key = null;
-    try { localStorage.removeItem('exotic_mt_bypass'); } catch (e) {}
     dashView.classList.remove('on');
     loginView.classList.remove('off');
     pw.value = '';
