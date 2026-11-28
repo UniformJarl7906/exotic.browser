@@ -77,19 +77,29 @@
       document.body.appendChild(exit);
     }
     if (!overlay.isConnected) document.body.appendChild(overlay);
+    notify();
   }
 
   function hide() {
     if (overlay && overlay.isConnected) overlay.remove();
     var exit = document.getElementById('mt-exit');
     if (exit) exit.remove();
+    notify();
+  }
+
+  function notify() {
+    if (typeof window.exoticMT_onChange === 'function') {
+      window.exoticMT_onChange(!!(overlay && overlay.isConnected));
+    }
   }
 
   window.exoticMT = { show: show, hide: hide };
 
   if (!window.__exoticMT_noAuto) {
     function apply(data) {
-      if (data && data.maintenance === true) show(data, false);
+      var bypass = false;
+      try { bypass = localStorage.getItem('exotic_mt_bypass') === '1'; } catch (e) {}
+      if (data && data.maintenance === true && !bypass) show(data, false);
       else hide();
     }
 

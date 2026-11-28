@@ -95,6 +95,7 @@
       .then(function () {
         loginErr.textContent = '';
         pw.value = '';
+        try { localStorage.setItem('exotic_mt_bypass', '1'); } catch (e) {}
         showDash();
       })
       .catch(function (why) {
@@ -106,24 +107,21 @@
   });
 
   previewBtn.addEventListener('click', function () {
-    if (document.getElementById('mt-overlay')) {
-      window.exoticMT.hide();
-      previewBtn.textContent = 'Preview';
-    } else {
-      window.exoticMT.show({ message: msgInput.value.trim() }, true);
-      previewBtn.textContent = 'Hide preview';
-    }
+    if (document.getElementById('mt-overlay')) window.exoticMT.hide();
+    else window.exoticMT.show({ message: msgInput.value.trim() }, true);
   });
 
+  window.exoticMT_onChange = function (visible) {
+    previewBtn.textContent = visible ? 'Hide preview' : 'Preview';
+  };
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('mt-overlay')) {
-      window.exoticMT.hide();
-      previewBtn.textContent = 'Preview';
-    }
+    if (e.key === 'Escape' && document.getElementById('mt-overlay')) window.exoticMT.hide();
   });
 
   document.getElementById('logout-btn').addEventListener('click', function () {
     key = null;
+    try { localStorage.removeItem('exotic_mt_bypass'); } catch (e) {}
     dashView.classList.remove('on');
     loginView.classList.remove('off');
     pw.value = '';
