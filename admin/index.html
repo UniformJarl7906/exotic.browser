@@ -87,17 +87,23 @@ body{display:flex;align-items:center;justify-content:center;padding:24px;backgro
     <div class="toggle-row">
       <div>
         <p>Preview</p>
-        <small>See the maintenance screen exactly as visitors will.</small>
+        <small>See the real homepage as it is — for testing while maintenance is on.</small>
       </div>
-      <button class="btn ghost" id="mt-preview" type="button" style="padding:10px 22px">Preview</button>
+      <button class="btn ghost" id="site-preview" type="button" style="padding:10px 22px">Preview</button>
+    </div>
+    <div id="site-frame-wrap" hidden style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <small style="color:var(--mute)">Live preview of exotic</small>
+        <a href="../index.html?preview" target="_blank" rel="noopener" style="color:var(--blue);font-size:.85rem">Open in new tab ↗</a>
+      </div>
+      <iframe id="site-frame" title="Website preview"
+        style="width:100%;height:520px;border:1px solid var(--line);border-radius:18px;background:#fff"></iframe>
     </div>
     <p class="dash-msg" id="dash-msg"></p>
     <a class="back-site" href="../index.html">← Back to exotic</a>
     <button class="logout" id="logout-btn" type="button">Log out</button>
   </div>
 </main>
-<script>window.__exoticMT_noAuto = true; window.__exoticMT_base = '../';</script>
-<script src="../maintenance.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

@@ -15,7 +15,9 @@
   var statusDesc = document.getElementById('status-desc');
   var toggle = document.getElementById('mt-toggle');
   var msgInput = document.getElementById('mt-message');
-  var previewBtn = document.getElementById('mt-preview');
+  var sitePreviewBtn = document.getElementById('site-preview');
+  var siteFrameWrap = document.getElementById('site-frame-wrap');
+  var siteFrame = document.getElementById('site-frame');
   var pw = document.getElementById('pw');
 
   function setMsg(t, ok) {
@@ -106,17 +108,11 @@
       });
   });
 
-  previewBtn.addEventListener('click', function () {
-    if (document.getElementById('mt-overlay')) window.exoticMT.hide();
-    else window.exoticMT.show({ message: msgInput.value.trim() }, true);
-  });
-
-  window.exoticMT_onChange = function (visible) {
-    previewBtn.textContent = visible ? 'Hide preview' : 'Preview';
-  };
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('mt-overlay')) window.exoticMT.hide();
+  sitePreviewBtn.addEventListener('click', function () {
+    var show = siteFrameWrap.hidden;
+    if (show) siteFrame.src = '../index.html?preview'; // always fresh, never maintenance
+    siteFrameWrap.hidden = !show;
+    sitePreviewBtn.textContent = show ? 'Hide' : 'Preview';
   });
 
   document.getElementById('logout-btn').addEventListener('click', function () {
